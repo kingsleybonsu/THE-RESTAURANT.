@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VIDA WAAKYE EXPRESS — Authentic Ghanaian street food in Osu, Accra. Waakye, jollof, fufu, grilled tilapia & more.">
+  <title>VIDA WAAKYE EXPRESS | Authentic Ghanaian Kitchen · Osu, Accra</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES — swap theme colors here
+       ============================================================ */
+    :root {
+      --green-deep:    #1a3d2e;
+      --green-mid:     #2d5a45;
+      --green-soft:    #4a7c62;
+      --brown-earth:   #5c4033;
+      --brown-warm:    #8b6914;
+      --gold:          #c9a227;
+      --gold-light:    #e8c547;
+      --gold-muted:    rgba(201, 162, 39, 0.15);
+      --cream:         #faf6f0;
+      --cream-dark:    #f0e8dc;
+      --charcoal:      #1c1917;
+      --text:          #2a2520;
+      --text-muted:    #6b635a;
+      --white:         #ffffff;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Outfit', system-ui, sans-serif;
+
+      --shadow-soft:   0 4px 24px rgba(26, 61, 46, 0.08);
+      --shadow-card:   0 8px 32px rgba(26, 61, 46, 0.12);
+      --shadow-glass:  0 8px 32px rgba(0, 0, 0, 0.06);
+      --radius-sm:     8px;
+      --radius-md:     16px;
+      --radius-lg:     24px;
+      --nav-height:    72px;
+      --transition:    0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: min(1140px, 92vw);
+      margin-inline: auto;
+    }
+
+    /* Grain overlay for texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ============================================================
+       TYPOGRAPHY
+       ============================================================ */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--green-deep);
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 52ch;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--brown-warm) 100%);
+      color: var(--charcoal);
+      box-shadow: 0 4px 20px rgba(201, 162, 39, 0.35);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 8px 28px rgba(201, 162, 39, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--white);
+    }
+
+    .btn-dark {
+      background: var(--green-deep);
+      color: var(--cream);
+    }
+    .btn-dark:hover {
+      background: var(--green-mid);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ============================================================
+       NAVIGATION — sticky, style change on scroll
+       ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      transition: background var(--transition), box-shadow var(--transition), backdrop-filter var(--transition);
+    }
+    .nav.scrolled {
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft);
+    }
+    .nav.scrolled .nav-logo,
+    .nav.scrolled .nav-link { color: var(--green-deep); }
+    .nav.scrolled .nav-toggle span { background: var(--green-deep); }
+
+    .nav-inner {
+      width: min(1140px, 92vw);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      transition: color var(--transition);
+    }
+    .nav-logo span { color: var(--gold-light); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav-link {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav.scrolled .nav-link:hover { color: var(--gold); }
+
+    .nav-cta {
+      padding: 0.55rem 1.25rem;
+      font-size: 0.75rem;
+      background: var(--gold);
+      color: var(--charcoal);
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .nav-cta:hover {
+      transform: scale(1.04);
+      box-shadow: 0 4px 16px rgba(201, 162, 39, 0.4);
+    }
+
+    /* Mobile nav toggle */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--cream);
+        padding: 2rem;
+        gap: 1.5rem;
+        transform: translateY(-120%);
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        box-shadow: var(--shadow-card);
+      }
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+      .nav-links .nav-link { color: var(--green-deep); }
+      .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .nav-toggle.active span:nth-child(2) { opacity: 0; }
+      .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    }
+
+    /* ============================================================
+       HERO — full screen
+       ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(26, 61, 46, 0.88) 0%, rgba(44, 40, 35, 0.75) 50%, rgba(92, 64, 51, 0.6) 100%),
+        url('https://picsum.photos/seed/vidawaakye-hero/1920/1080') center/cover no-repeat;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: calc(var(--nav-height) + 2rem) 1.5rem 4rem;
+      max-width: 820px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(232, 197, 71, 0.4);
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .hero h1 {
+      font-size: clamp(2.75rem, 8vw, 5rem);
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.8s 0.1s ease forwards;
+      opacity: 0;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+      opacity: 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      animation: fadeUp 0.8s 0.3s ease forwards;
+      opacity: 0;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ============================================================
+       SCROLL REVEAL (Intersection Observer)
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ============================================================
+       ABOUT
+       ============================================================ */
+    .about {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-wrap img {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      width: 100%;
+    }
+    .about-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -12px -12px 12px 12px;
+      border: 2px solid var(--gold-muted);
+      border-radius: var(--radius-lg);
+      z-index: -1;
+    }
+    .about-stat {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1rem;
+      background: var(--green-deep);
+      color: var(--cream);
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+    .about-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .about-stat span {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .about-text p {
+      margin-bottom: 1.25rem;
+      color: var(--text-muted);
+    }
+    .about-text p:first-of-type {
+      font-size: 1.15rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* ============================================================
+       MENU — glassmorphism cards
+       ============================================================ */
+    .menu {
+      padding: 6rem 0;
+      background: linear-gradient(180deg, var(--cream-dark) 0%, var(--cream) 100%);
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .menu-header .section-subtitle { margin-inline: auto; }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .menu-tab {
+      padding: 0.6rem 1.4rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+    .menu-tab:hover { color: var(--green-deep); }
+    .menu-tab.active {
+      background: var(--green-deep);
+      color: var(--cream);
+    }
+
+    .menu-category { display: none; }
+    .menu-category.active { display: block; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .menu-card {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow-glass);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+      border-color: rgba(201, 162, 39, 0.3);
+    }
+    .menu-card-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+      color: var(--green-deep);
+    }
+    .menu-card-info p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .menu-card-price {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       GALLERY — masonry-style grid
+       ============================================================ */
+    .gallery {
+      padding: 6rem 0;
+      background: var(--green-deep);
+      color: var(--cream);
+    }
+    .gallery .section-label { color: var(--gold-light); }
+    .gallery .section-title { color: var(--white); }
+    .gallery .section-subtitle { color: rgba(255,255,255,0.7); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 200px;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 160px;
+      }
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+    @media (max-width: 768px) {
+      .gallery-item:nth-child(1) { grid-row: span 1; }
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,61,46,0.5), transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ============================================================
+       TESTIMONIALS — card slider
+       ============================================================ */
+    .testimonials {
+      padding: 6rem 0;
+      background: var(--cream);
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .testimonial-slider {
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .testimonial-slide {
+      min-width: 100%;
+      padding: 0 0.5rem;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-soft);
+      border-left: 4px solid var(--gold);
+      max-width: 640px;
+      margin-inline: auto;
+    }
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--green-deep);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .testimonial-author strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .testimonial-author span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .slider-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--green-soft);
+      color: var(--green-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .slider-btn:hover {
+      background: var(--green-deep);
+      color: var(--cream);
+      border-color: var(--green-deep);
+    }
+    .slider-dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cream-dark);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .slider-dot.active {
+      background: var(--gold);
+      transform: scale(1.25);
+    }
+
+    /* ============================================================
+       FIND US — map + info
+       ============================================================ */
+    .find-us {
+      padding: 6rem 0;
+      background: var(--cream-dark);
+    }
+    .find-us-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .find-us-grid { grid-template-columns: 1fr; }
+    }
+
+    .find-us-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+    .info-block h4 {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .info-block p, .info-block a {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .info-block a:hover { color: var(--green-mid); }
+
+    .map-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      aspect-ratio: 16/11;
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--charcoal);
+      color: rgba(255, 255, 255, 0.75);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .footer-logo span { color: var(--gold-light); }
+    .footer-tagline {
+      font-size: 0.9rem;
+      max-width: 28ch;
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col a {
+      font-size: 0.9rem;
+      transition: color var(--transition);
+    }
+    .footer-col a:hover { color: var(--gold-light); }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--charcoal);
+    }
+    .social-link svg { width: 18px; height: 18px; }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">VIDA <span>WAAKYE</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">Our Story</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="#find-us" class="nav-link">Find Us</a></li>
+        <li><a href="tel:0535901446" class="nav-cta">Call Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" role="img" aria-label="Ghanaian waakye and local dishes"></div>
+    <div class="hero-content">
+      <span class="hero-badge">Osu, Accra · Since 2018</span>
+      <h1>Where <em>Waakye</em> Meets Soul</h1>
+      <p class="hero-tagline">
+        Homely Ghanaian kitchen serving waakye, jollof, fufu & grilled tilapia —
+        the flavours of home, served with heart.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">View Menu</a>
+        <a href="tel:0535901446" class="btn btn-outline">Call Us</a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">Scroll</div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <img
+            src="https://picsum.photos/seed/vidawaakye-about/600/750"
+            alt="Chef preparing waakye at VIDA WAAKYE EXPRESS"
+            width="600"
+            height="750"
+            loading="lazy"
+          >
+          <div class="about-stat">
+            <strong>15+</strong>
+            <span>Years of flavour</span>
+          </div>
+        </div>
+        <div class="about-text reveal reveal-delay-1">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">Born from street-side passion, raised on family recipes</h2>
+          <p>
+            VIDA WAAKYE EXPRESS started as a small morning stall in Osu — one pot of waakye,
+            one smile at a time. What began as a labour of love for Accra's early risers
+            has grown into a beloved neighbourhood kitchen.
+          </p>
+          <p>
+            Every plate is cooked the way our mothers and aunties taught us: slow-stewed beans,
+            fragrant jollof rice, hand-pounded fufu, and tilapia grilled over open flame.
+            No shortcuts. No compromises. Just real Ghanaian food, the way it's meant to taste.
+          </p>
+          <a href="#menu" class="btn btn-dark" style="margin-top: 0.5rem;">Explore the Menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MENU ========== -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <header class="menu-header reveal">
+        <p class="section-label">What We Serve</p>
+        <h2 class="section-title">The Menu</h2>
+        <p class="section-subtitle">
+          Fresh daily. Priced in Ghana Cedis. Ask about today's specials.
+        </p>
+      </header>
+
+      <div class="menu-tabs reveal" role="tablist">
+        <button class="menu-tab active" data-category="mains" role="tab" aria-selected="true">Mains</button>
+        <button class="menu-tab" data-category="sides" role="tab" aria-selected="false">Sides</button>
+        <button class="menu-tab" data-category="drinks" role="tab" aria-selected="false">Drinks</button>
+      </div>
+
+      <!-- Mains -->
+      <div class="menu-category active" id="mains" role="tabpanel">
+        <div class="menu-grid">
+          <article class="menu-card reveal">
+            <div class="menu-card-info">
+              <h3>Waakye Special</h3>
+              <p>Rice & beans slow-cooked with millet leaves, served with gari, spaghetti, egg & shito.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 25</span>
+          </article>
+          <article class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-info">
+              <h3>Jollof Rice</h3>
+              <p>Smoky, tomato-rich party jollof with grilled chicken or beef — a Ghanaian classic.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 35</span>
+          </article>
+          <article class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-info">
+              <h3>Fufu & Light Soup</h3>
+              <p>Hand-pounded cassava & plantain with aromatic goat light soup.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 40</span>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-card-info">
+              <h3>Grilled Tilapia</h3>
+              <p>Whole tilapia marinated in spices, grilled over charcoal with banku & pepper.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 55</span>
+          </article>
+          <article class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-info">
+              <h3>Red Red</h3>
+              <p>Black-eyed peas stew in palm oil with fried plantain — hearty & satisfying.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 22</span>
+          </article>
+          <article class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-info">
+              <h3>Kebab & Jollof Combo</h3>
+              <p>Spiced beef suya skewers with a generous portion of our signature jollof.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 38</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- Sides -->
+      <div class="menu-category" id="sides" role="tabpanel">
+        <div class="menu-grid">
+          <article class="menu-card reveal">
+            <div class="menu-card-info">
+              <h3>Fried Plantain (Kelewele)</h3>
+              <p>Ripe plantain cubes fried with ginger, pepper & spices.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 12</span>
+          </article>
+          <article class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-info">
+              <h3>Boiled Egg</h3>
+              <p>Perfect companion to any waakye plate.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 3</span>
+          </article>
+          <article class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-info">
+              <h3>Shito & Gari</h3>
+              <p>Our house-made pepper sauce with roasted gari.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 5</span>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-card-info">
+              <h3>Banku (Side)</h3>
+              <p>Fermented corn & cassava dough — pairs with any grilled fish.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 8</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="menu-category" id="drinks" role="tabpanel">
+        <div class="menu-grid">
+          <article class="menu-card reveal">
+            <div class="menu-card-info">
+              <h3>Fresh Sobolo</h3>
+              <p>Hibiscus drink infused with ginger & pineapple — chilled.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 8</span>
+          </article>
+          <article class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-info">
+              <h3>Palm Wine</h3>
+              <p>Locally sourced, lightly fermented — when available.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 15</span>
+          </article>
+          <article class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-info">
+              <h3>Fresh Coconut</h3>
+              <p>Young coconut, cracked and served with a straw.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 10</span>
+          </article>
+          <article class="menu-card reveal">
+            <div class="menu-card-info">
+              <h3>Malt & Soft Drinks</h3>
+              <p>Assorted bottled beverages — ask what's cold today.</p>
+            </div>
+            <span class="menu-card-price">GH₵ 6</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY ========== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <header class="reveal">
+        <p class="section-label">A Taste of Accra</p>
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-subtitle">Moments from our kitchen, our plates, and our people.</p>
+      </header>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal"><img src="https://picsum.photos/seed/gallery1/400/600" alt="Waakye plate" loading="lazy"></div>
+        <div class="gallery-item reveal reveal-delay-1"><img src="https://picsum.photos/seed/gallery2/400/400" alt="Jollof rice" loading="lazy"></div>
+        <div class="gallery-item reveal reveal-delay-2"><img src="https://picsum.photos/seed/gallery3/400/400" alt="Grilled fish" loading="lazy"></div>
+        <div class="gallery-item reveal"><img src="https://picsum.photos/seed/gallery4/800/400" alt="Restaurant interior" loading="lazy"></div>
+        <div class="gallery-item reveal reveal-delay-1"><img src="https://picsum.photos/seed/gallery5/400/400" alt="Fresh ingredients" loading="lazy"></div>
+        <div class="gallery-item reveal reveal-delay-2"><img src="https://picsum.photos/seed/gallery6/400/400" alt="Street food culture" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <header class="testimonials-header reveal">
+        <p class="section-label">What People Say</p>
+        <h2 class="section-title">Customer Love</h2>
+      </header>
+
+      <div class="testimonial-slider reveal" aria-roledescription="carousel">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-slide">
+            <blockquote class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+              <p class="testimonial-quote">"The waakye here reminds me of my grandmother's cooking. I drive across Accra every Saturday morning just for a plate. Best shito in Osu, hands down."</p>
+              <footer class="testimonial-author">
+                <img class="testimonial-avatar" src="https://picsum.photos/seed/review1/96/96" alt="" width="48" height="48">
+                <div>
+                  <strong>Ama Serwaa</strong>
+                  <span>Regular since 2019</span>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+          <div class="testimonial-slide">
+            <blockquote class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+              <p class="testimonial-quote">"Grilled tilapia that actually tastes like the coast. Fresh, smoky, and the banku is always on point. This is real Ghanaian food — not watered down for tourists."</p>
+              <footer class="testimonial-author">
+                <img class="testimonial-avatar" src="https://picsum.photos/seed/review2/96/96" alt="" width="48" height="48">
+                <div>
+                  <strong>Kwame Asante</strong>
+                  <span>Food blogger, Accra Eats</span>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+          <div class="testimonial-slide">
+            <blockquote class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+              <p class="testimonial-quote">"Warm atmosphere, friendly staff, and portions that don't play games. The jollof alone is worth the trip. VIDA WAAKYE is our family's Sunday tradition now."</p>
+              <footer class="testimonial-author">
+                <img class="testimonial-avatar" src="https://picsum.photos/seed/review3/96/96" alt="" width="48" height="48">
+                <div>
+                  <strong>Efua Mensah</strong>
+                  <span>Osu local</span>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn" id="prevBtn" aria-label="Previous review">←</button>
+          <div class="slider-dots" id="sliderDots" role="tablist"></div>
+          <button class="slider-btn" id="nextBtn" aria-label="Next review">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FIND US ========== -->
+  <section class="find-us" id="find-us">
+    <div class="container">
+      <div class="find-us-grid">
+        <div class="find-us-info reveal">
+          <div>
+            <p class="section-label">Visit Us</p>
+            <h2 class="section-title">Find Us in Osu</h2>
+          </div>
+          <div class="info-block">
+            <h4>Address</h4>
+            <p>14 Oxford Street, Osu<br>Accra, Ghana</p>
+          </div>
+          <div class="info-block">
+            <h4>Phone</h4>
+            <p><a href="tel:0535901446">053 590 1446</a></p>
+          </div>
+          <div class="info-block">
+            <h4>Opening Hours</h4>
+            <p>Monday – Saturday<br>6:30 AM – 6:00 PM<br><em style="color: var(--text-muted); font-size: 0.9rem;">Closed Sundays</em></p>
+          </div>
+          <a href="tel:0535901446" class="btn btn-primary">Call to Order</a>
+        </div>
+        <div class="map-wrap reveal reveal-delay-1">
+          <iframe
+            title="VIDA WAAKYE EXPRESS location on Google Maps"
+            src="https://maps.google.com/maps?q=Oxford+Street+Osu+Accra+Ghana&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">VIDA <span>WAAKYE</span></div>
+          <p class="footer-tagline">Authentic Ghanaian street food culture — warm, homely, and always fresh.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.882 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#find-us">Find Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:0535901446">053 590 1446</a></li>
+            <li>14 Oxford St, Osu</li>
+            <li>Accra, Ghana</li>
+            <li>Mon–Sat · 6:30am–6pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VIDA WAAKYE EXPRESS. All rights reserved.</span>
+        <span>Made with love in Accra 🇬🇭</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    /* 
+       Sticky nav — style change on scroll
+        */
+    const nav = document.getElementById('nav');
+    const hero = document.getElementById('hero');
+
+    function updateNav() {
+      const threshold = hero.offsetHeight - nav.offsetHeight;
+      nav.classList.toggle('scrolled', window.scrollY > threshold * 0.15);
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
+    /* 
+       Mobile nav toggle
+        */
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navToggle.classList.toggle('active', open);
+      navToggle.setAttribute('aria-expanded', open);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* 
+       Intersection Observer — scroll reveal animations
+        */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* 
+       Menu category tabs
+        */
+    const menuTabs = document.querySelectorAll('.menu-tab');
+    const menuCategories = document.querySelectorAll('.menu-category');
+
+    menuTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.category;
+
+        menuTabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        menuCategories.forEach(cat => {
+          cat.classList.toggle('active', cat.id === target);
+        });
+
+        /* Re-trigger reveal on newly visible cards */
+        const newCards = document.querySelector(`#${target}`).querySelectorAll('.reveal:not(.visible)');
+        newCards.forEach((card, i) => {
+          card.classList.remove('visible');
+          setTimeout(() => revealObserver.observe(card), 50);
+        });
+      });
+    });
+
+    /* 
+       Testimonial slider
+        */
+    const track = document.getElementById('testimonialTrack');
+    const slides = track.querySelectorAll('.testimonial-slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('sliderDots');
+    let currentSlide = 0;
+    let autoplayTimer;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.classList.add('slider-dot');
+      dot.setAttribute('aria-label', `Go to review ${i + 1}`);
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.slider-dot');
+
+    function goToSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    function startAutoplay() {
+      autoplayTimer = setInterval(() => goToSlide(currentSlide + 1), 6000);
+    }
+    function resetAutoplay() {
+      clearInterval(autoplayTimer);
+      startAutoplay();
+    }
+
+    prevBtn.addEventListener('click', () => { goToSlide(currentSlide - 1); resetAutoplay(); });
+    nextBtn.addEventListener('click', () => { goToSlide(currentSlide + 1); resetAutoplay(); });
+    startAutoplay();
+
+    /* Pause autoplay when user prefers reduced motion */
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      clearInterval(autoplayTimer);
+    }
+  </script>
+</body>
+</html>

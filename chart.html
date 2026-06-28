@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIDA WAAKYE EXPRESS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@300;400;600;700&display=swap');
+:root{--bg:#10251a;--card:rgba(255,255,255,.08);--gold:#d4af37;--text:#f7f2e9;--muted:#c8c8c8}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;background:#08110d;color:var(--text)}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;padding:18px 8%;background:rgba(0,0,0,.45);backdrop-filter:blur(12px);z-index:9}
+nav a{color:#fff;text-decoration:none;margin-left:20px}
+.hero{min-height:100vh;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.6)),url('https://picsum.photos/1600/900?food') center/cover;display:grid;place-items:center;text-align:center;padding:2rem}
+h1,h2{font-family:"Cormorant Garamond",serif}.hero h1{font-size:4rem}.btn{display:inline-block;margin:10px;padding:14px 28px;background:var(--gold);color:#111;border-radius:40px;text-decoration:none;font-weight:700}
+section{padding:90px 8%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:var(--card);backdrop-filter:blur(14px);padding:20px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:.3s}.card:hover{transform:translateY(-8px)}
+.gallery img{width:100%;border-radius:16px;transition:.4s}.gallery img:hover{transform:scale(1.05)}
+footer{padding:40px;text-align:center;background:#111}
+.reveal{opacity:0;transform:translateY(40px);transition:1s}.show{opacity:1;transform:none}
+iframe{width:100%;height:350px;border:0;border-radius:16px}
+</style></head><body>
+<nav><h3>VIDA WAAKYE EXPRESS</h3><div><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#find">Find Us</a></div></nav>
+<section class="hero"><div><h1>Authentic Ghanaian Flavours</h1><p>Fresh Waakye, Jollof, Fufu & Grilled Tilapia served daily in Accra.</p><a class="btn" href="#menu">View Menu</a><a class="btn" href="tel:0535901446">Call Us</a></div></section>
+<section id="about" class="reveal"><h2>About Us</h2><p>VIDA WAAKYE EXPRESS is your neighbourhood destination for warm, authentic Ghanaian meals made with love. Every plate celebrates tradition, freshness and flavour.</p></section>
+<section id="menu" class="reveal"><h2>Menu</h2><div class="grid">
+<div class="card"><h3>Waakye</h3><p>Rice & beans with spaghetti, egg, meat.</p><strong>GH₵40</strong></div>
+<div class="card"><h3>Jollof Rice</h3><p>Served with chicken.</p><strong>GH₵55</strong></div>
+<div class="card"><h3>Fufu & Light Soup</h3><p>Goat or chicken.</p><strong>GH₵70</strong></div>
+<div class="card"><h3>Grilled Tilapia</h3><p>With banku.</p><strong>GH₵90</strong></div>
+<div class="card"><h3>Drinks</h3><p>Sobolo, Malt, Water.</p><strong>GH₵8+</strong></div>
+<div class="card"><h3>Sides</h3><p>Kelewele, Plantain, Salad.</p><strong>GH₵15+</strong></div>
+</div></section>
+<section id="gallery" class="gallery reveal"><h2>Gallery</h2><div class="grid">
+<img src="https://picsum.photos/500/500?1"><img src="https://picsum.photos/500/600?2"><img src="https://picsum.photos/500/700?3"><img src="https://picsum.photos/500/550?4">
+</div></section>
+<section class="reveal"><h2>Testimonials</h2><div class="grid"><div class="card">★★★★★<p>Best waakye in town!</p></div><div class="card">★★★★★<p>Friendly staff and delicious meals.</p></div><div class="card">★★★★★<p>Highly recommended.</p></div></div></section>
+<section id="find" class="reveal"><h2>Find Us</h2><p>Area, Accra, Ghana<br>Phone: 0535901446<br>Mon–Sat: 6:30am–6pm</p>
+<iframe src="https://maps.google.com/maps?q=Accra%20Ghana&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe></section>
+<footer>©2026 VIDA WAAKYE EXPRESS</footer>
+<script>
+document.querySelectorAll('.reveal').forEach(el=>new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show'))).observe(el));
+window.addEventListener('scroll',()=>document.querySelector('nav').style.background=scrollY>40?'rgba(8,17,13,.92)':'rgba(0,0,0,.45)');
+</script></body></html>
