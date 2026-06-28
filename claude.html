@@ -1,1082 +1,766 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vida Waakye Express — Authentic Ghanaian Flavours</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vida Waakye Express — Authentic Ghanaian Flavours</title>
 
-    <!-- Google Fonts: Fraunces (display) + DM Sans (body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="claude.css">
-  </head>
-  <body>
-    <!-- 
+  <!-- Google Fonts: Fraunces (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="claude.css">
+</head>
+<body>
+
+  <!-- 
        NAVIGATION
    -->
-    <nav id="navbar" aria-label="Main navigation">
-      <div class="container">
-        <div class="nav-inner">
-          <!-- Logo -->
-          <a
-            href="#hero"
-            class="nav-logo"
-            aria-label="Vida Waakye Express home"
-          >
-            <span class="nav-logo-top">Vida Waakye</span>
-            <span class="nav-logo-sub">Express · Accra</span>
-          </a>
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <!-- Logo -->
+        <a href="#hero" class="nav-logo" aria-label="Vida Waakye Express home">
+          <span class="nav-logo-top">Vida Waakye</span>
+          <span class="nav-logo-sub">Express · Accra</span>
+        </a>
 
-          <!-- Desktop links -->
-          <ul class="nav-links" role="list">
+        <!-- Desktop links -->
+        <ul class="nav-links" role="list">
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#findus" class="nav-cta">Find Us</a></li>
+          <li>
+            <a href="https://food.bolt.eu/en/137-accra/p/189616-vida-waakye-express/" target="_blank" rel="noopener noreferrer" class="nav-bolt" aria-label="Order on Bolt Food">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Order on Bolt
+            </a>
+          </li>
+        </ul>
+
+        <!-- Mobile hamburger -->
+        <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile nav overlay -->
+  <div class="nav-mobile" id="mobileNav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="#about" class="mobile-link">Our Story</a>
+    <a href="#menu" class="mobile-link">Menu</a>
+    <a href="#gallery" class="mobile-link">Gallery</a>
+    <a href="#testimonials" class="mobile-link">Reviews</a>
+    <a href="#findus" class="mobile-link">Find Us</a>
+    <a href="https://food.bolt.eu/en/137-accra/p/189616-vida-waakye-express/" target="_blank" rel="noopener noreferrer" style="color:#34D186 !important; font-size:26px !important;">⚡ Order on Bolt</a>
+  </div>
+
+  <!-- 
+       HERO SECTION
+   -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-image">
+      <img
+        src="https://picsum.photos/seed/waakye-hero/1600/900"
+        alt="Delicious Ghanaian waakye dish"
+        loading="eager"
+      />
+    </div>
+
+    <!-- Vertical label — signature element -->
+    <div class="hero-side-label" aria-hidden="true">Est. in Accra · Vida Waakye Express</div>
+
+    <!-- Adinkra watermark -->
+    <svg class="adinkra-bg" style="width:460px;top:10%;left:55%;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" stroke="white" stroke-width="3" fill="none"/>
+      <circle cx="100" cy="100" r="65" stroke="white" stroke-width="2" fill="none"/>
+      <line x1="10" y1="100" x2="190" y2="100" stroke="white" stroke-width="2"/>
+      <line x1="100" y1="10" x2="100" y2="190" stroke="white" stroke-width="2"/>
+      <line x1="36" y1="36" x2="164" y2="164" stroke="white" stroke-width="1.5"/>
+      <line x1="164" y1="36" x2="36" y2="164" stroke="white" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="14" stroke="white" stroke-width="2.5" fill="none"/>
+      <circle cx="100" cy="35" r="7" fill="white"/>
+      <circle cx="100" cy="165" r="7" fill="white"/>
+      <circle cx="35" cy="100" r="7" fill="white"/>
+      <circle cx="165" cy="100" r="7" fill="white"/>
+    </svg>
+
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-headline">
+          Where Every<br>Bowl <em>Tells</em><br>A Story
+        </h1>
+        <p class="hero-sub">
+          From the rich depths of our waakye pot to the smoky char of
+          grilled tilapia — real Ghanaian flavours, made with love and
+          served fresh every morning.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-primary">View Our Menu</a>
+          <a href="https://food.bolt.eu/en/137-accra/p/189616-vida-waakye-express/" target="_blank" rel="noopener noreferrer" class="btn-bolt">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Order on Bolt Food
+          </a>
+          <a href="tel:0535901446" class="btn-outline">📞 Call Us</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span class="hero-scroll-line"></span>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- 
+       TICKER STRIP
+   -->
+  <div class="ticker-strip" aria-hidden="true">
+    <div class="ticker-track">
+      <!-- Duplicated for seamless loop -->
+      <span class="ticker-item">Waakye <span class="dot">·</span></span>
+      <span class="ticker-item">Jollof Rice <span class="dot">·</span></span>
+      <span class="ticker-item">Grilled Tilapia <span class="dot">·</span></span>
+      <span class="ticker-item">Fufu & Soup <span class="dot">·</span></span>
+      <span class="ticker-item">Kontomire Stew <span class="dot">·</span></span>
+      <span class="ticker-item">Fried Yam <span class="dot">·</span></span>
+      <span class="ticker-item">Banku & Tilapia <span class="dot">·</span></span>
+      <span class="ticker-item">Palm Nut Soup <span class="dot">·</span></span>
+      <!-- Duplicate -->
+      <span class="ticker-item">Waakye <span class="dot">·</span></span>
+      <span class="ticker-item">Jollof Rice <span class="dot">·</span></span>
+      <span class="ticker-item">Grilled Tilapia <span class="dot">·</span></span>
+      <span class="ticker-item">Fufu & Soup <span class="dot">·</span></span>
+      <span class="ticker-item">Kontomire Stew <span class="dot">·</span></span>
+      <span class="ticker-item">Fried Yam <span class="dot">·</span></span>
+      <span class="ticker-item">Banku & Tilapia <span class="dot">·</span></span>
+      <span class="ticker-item">Palm Nut Soup <span class="dot">·</span></span>
+    </div>
+  </div>
+
+  <!-- 
+       ABOUT SECTION
+   -->
+  <section id="about" aria-label="About us">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Images -->
+        <div class="about-image-wrap reveal">
+          <div class="about-image-main">
+            <img
+              src="https://picsum.photos/seed/vida-chef/700/900"
+              alt="Our kitchen and team"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-image-accent">
+            <img
+              src="https://picsum.photos/seed/waakye-bowl/400/400"
+              alt="Fresh waakye served"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-badge" aria-label="Over 10 years serving Accra">
+            <span class="about-badge-num">10+</span>
+            <span class="about-badge-label">Yrs Serving</span>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="about-text">
+          <span class="section-label reveal">Our Story</span>
+          <h2 class="reveal reveal-delay-1">
+            Born from a<br><em>mother's recipe,</em><br>made for everyone
+          </h2>
+          <p class="reveal reveal-delay-2">
+            Vida started cooking waakye at the roadside in La, Accra, long before
+            the sun rose and the city woke up. A battered aluminium pot, a charcoal
+            fire, and a recipe passed down from her grandmother in the Volta Region.
+          </p>
+          <p class="reveal reveal-delay-2">
+            Today, Vida Waakye Express is a household name across Accra — still
+            fuelled by that same grandmother's recipe, the same commitment to
+            generous portions, and the belief that the best food brings people
+            together without pretension.
+          </p>
+          <p class="reveal reveal-delay-3">
+            We open before dawn because the best waakye starts early. Come for
+            breakfast, stay for the people, the warmth, and the second helping.
+          </p>
+          <div class="about-stats reveal reveal-delay-3">
+            <div class="stat-item">
+              <div class="stat-num">600+</div>
+              <div class="stat-label">Bowls Daily</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">12+</div>
+              <div class="stat-label">Dishes on Menu</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Local Produce</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+       MENU SECTION
+   -->
+  <section id="menu" aria-label="Our menu">
+    <!-- Adinkra watermark -->
+    <svg class="adinkra-bg" style="width:360px;bottom:-60px;right:-80px;opacity:0.04;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" stroke="#1A3A2A" stroke-width="3" fill="none"/>
+      <circle cx="100" cy="100" r="65" stroke="#1A3A2A" stroke-width="2" fill="none"/>
+      <line x1="10" y1="100" x2="190" y2="100" stroke="#1A3A2A" stroke-width="2"/>
+      <line x1="100" y1="10" x2="100" y2="190" stroke="#1A3A2A" stroke-width="2"/>
+      <circle cx="100" cy="100" r="14" stroke="#1A3A2A" stroke-width="2.5" fill="none"/>
+    </svg>
+
+    <div class="container">
+      <div class="menu-header">
+        <span class="section-label reveal">What We Cook</span>
+        <h2 class="reveal reveal-delay-1">Real food, real <em>flavour</em></h2>
+        <p class="reveal reveal-delay-2">Every dish is prepared fresh daily, seasoned with
+        tradition and served with a smile.</p>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="menu-tabs reveal reveal-delay-2" role="tablist" aria-label="Menu categories">
+        <button class="menu-tab active" data-tab="mains" role="tab" aria-selected="true">Mains</button>
+        <button class="menu-tab" data-tab="sides" role="tab" aria-selected="false">Sides</button>
+        <button class="menu-tab" data-tab="drinks" role="tab" aria-selected="false">Drinks</button>
+      </div>
+
+      <!-- MAINS -->
+      <div class="menu-category active" id="tab-mains" role="tabpanel">
+        <div class="menu-grid">
+
+          <div class="menu-card reveal">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Waakye Special</div>
+              <div class="menu-card-price">GH₵ 35</div>
+            </div>
+            <p class="menu-card-desc">Our signature — rice and beans slow-cooked
+            with dried sorghum leaves, topped with fried fish, spaghetti, gari,
+            shito, and your choice of protein.</p>
+            <span class="menu-card-tag">⭐ Signature</span>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Fufu & Light Soup</div>
+              <div class="menu-card-price">GH₵ 45</div>
+            </div>
+            <p class="menu-card-desc">Hand-pounded cassava and plantain fufu,
+            served in a fragrant light tomato-based soup with your choice of chicken,
+            goat meat, or tripe.</p>
+            <span class="menu-card-tag">🔥 Popular</span>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Jollof Rice & Chicken</div>
+              <div class="menu-card-price">GH₵ 40</div>
+            </div>
+            <p class="menu-card-desc">Party-style Ghanaian jollof — deep smoky
+            tomato base, fragrant spices, served with crispy fried or grilled
+            chicken and fried plantain.</p>
+            <span class="menu-card-tag">🎉 Party Fave</span>
+          </div>
+
+          <div class="menu-card reveal">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Grilled Tilapia</div>
+              <div class="menu-card-price">GH₵ 55</div>
+            </div>
+            <p class="menu-card-desc">Whole tilapia marinated in shito and spices,
+            charcoal-grilled to perfection. Served with banku or kenkey and a
+            fresh pepper sauce.</p>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Banku & Okra Stew</div>
+              <div class="menu-card-price">GH₵ 38</div>
+            </div>
+            <p class="menu-card-desc">Fermented corn and cassava dumpling served
+            alongside a luscious okra stew enriched with smoked herrings, garden
+            eggs, and tender beef.</p>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Palm Nut Soup</div>
+              <div class="menu-card-price">GH₵ 50</div>
+            </div>
+            <p class="menu-card-desc">A bold, naturally sweet palm nut extract
+            simmered with smoked fish, crayfish, and assorted meat. Best with fufu
+            or rice balls.</p>
+            <span class="menu-card-tag">🌴 Local Favourite</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SIDES -->
+      <div class="menu-category" id="tab-sides" role="tabpanel">
+        <div class="menu-grid">
+
+          <div class="menu-card reveal">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Fried Plantain</div>
+              <div class="menu-card-price">GH₵ 15</div>
+            </div>
+            <p class="menu-card-desc">Ripe plantains sliced and golden-fried to
+            caramelised perfection. The perfect companion to any dish on our menu.</p>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Fried Yam</div>
+              <div class="menu-card-price">GH₵ 18</div>
+            </div>
+            <p class="menu-card-desc">Chunky yam pieces deep-fried to a crispy
+            exterior with a fluffy centre. Served with your choice of shito or
+            pepper sauce.</p>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Kontomire (Palaver Sauce)</div>
+              <div class="menu-card-price">GH₵ 22</div>
+            </div>
+            <p class="menu-card-desc">Tender cocoyam leaves stewed in rich palm
+            oil with smoked fish, agushi, onions, and tomatoes. A true Ghanaian
+            classic.</p>
+          </div>
+
+          <div class="menu-card reveal">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Shito (Black Pepper Sauce)</div>
+              <div class="menu-card-price">GH₵ 8</div>
+            </div>
+            <p class="menu-card-desc">Our house-made shito — a deeply spiced black
+            chilli sauce with smoked herrings and crayfish. The condiment you'll
+            want to take home.</p>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Garden Egg Stew</div>
+              <div class="menu-card-price">GH₵ 20</div>
+            </div>
+            <p class="menu-card-desc">Small African eggplants cooked down with
+            peppers, onions, and a touch of palm oil. Light, wholesome, and full
+            of earthy flavour.</p>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Kelewele</div>
+              <div class="menu-card-price">GH₵ 16</div>
+            </div>
+            <p class="menu-card-desc">Spiced plantain cubes seasoned with ginger,
+            cloves, and chilli — fried until crispy. Accra's favourite street
+            snack, elevated.</p>
+            <span class="menu-card-tag">🌶️ Spicy</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="menu-category" id="tab-drinks" role="tabpanel">
+        <div class="menu-grid">
+
+          <div class="menu-card reveal">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Sobolo (Hibiscus)</div>
+              <div class="menu-card-price">GH₵ 10</div>
+            </div>
+            <p class="menu-card-desc">Our refreshing deep-red hibiscus drink
+            steeped with ginger, cloves, and cinnamon. Naturally sweet, iced, and
+            poured generously.</p>
+            <span class="menu-card-tag">🌺 House Brew</span>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Fresh Coconut Water</div>
+              <div class="menu-card-price">GH₵ 12</div>
+            </div>
+            <p class="menu-card-desc">Straight from the shell — cool, hydrating
+            coconut water sourced from local farms. Nature's perfect drink to pair
+            with our mains.</p>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Pineapple Juice</div>
+              <div class="menu-card-price">GH₵ 12</div>
+            </div>
+            <p class="menu-card-desc">Freshly pressed sweet pineapple from
+            Nsawam, blended and served chilled. No additives — just the fruit,
+            just the taste.</p>
+          </div>
+
+          <div class="menu-card reveal">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Ginger Beer</div>
+              <div class="menu-card-price">GH₵ 14</div>
+            </div>
+            <p class="menu-card-desc">Fiery, naturally fermented ginger beer made
+            in small batches. The kick pairs beautifully with our smoky
+            grilled dishes.</p>
+            <span class="menu-card-tag">🌿 House-Made</span>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-1">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Malt Drink (Malta)</div>
+              <div class="menu-card-price">GH₵ 8</div>
+            </div>
+            <p class="menu-card-desc">The classic Ghanaian table companion. A cold
+            malt drink served alongside any meal — wholesome, familiar, and always
+            welcome.</p>
+          </div>
+
+          <div class="menu-card reveal reveal-delay-2">
+            <div class="menu-card-header">
+              <div class="menu-card-name">Water (Sachet/Bottle)</div>
+              <div class="menu-card-price">GH₵ 3</div>
+            </div>
+            <p class="menu-card-desc">Still mineral water in sachet or bottle.
+            Always chilled and always available. Because every good meal starts
+            with clean water.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bolt Food Order Banner -->
+      <div class="bolt-banner reveal reveal-delay-2">
+        <div class="bolt-banner-text">
+          <div class="bolt-banner-eyebrow">⚡ Now available on Bolt Food</div>
+          <div class="bolt-banner-headline">Craving Vida Waakye?<br>Get it delivered to your door.</div>
+          <div class="bolt-banner-sub">Order ahead, skip the queue — fresh Ghanaian food, fast.</div>
+        </div>
+        <a href="https://food.bolt.eu/en/137-accra/p/189616-vida-waakye-express/" target="_blank" rel="noopener noreferrer" class="btn-bolt" style="font-size:15px; padding:18px 36px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Order Now on Bolt Food
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 
+       GALLERY SECTION
+   -->
+  <section id="gallery" aria-label="Food gallery">
+    <div class="container">
+      <div class="gallery-header">
+        <span class="section-label reveal" style="--gold: rgba(232,184,75,0.7);">In the Kitchen</span>
+        <h2 class="reveal reveal-delay-1">Feast your <em>eyes</em> first</h2>
+        <p class="reveal reveal-delay-2">Every dish plated with pride, every ingredient chosen with care.</p>
+      </div>
+
+      <div class="gallery-mosaic reveal reveal-delay-2">
+        <div class="gallery-item">
+          <img src="CLAUDE-IMAGES/chair.jpg" alt="Waakye plated" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/seed/ghana-food-2/500/300" alt="Jollof rice" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/seed/ghana-food-3/500/300" alt="Grilled tilapia" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/seed/ghana-food-4/600/300" alt="Fufu and soup" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/seed/ghana-food-5/400/300" alt="Kelewele" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/seed/ghana-food-6/500/200" alt="Sobolo drink" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/seed/ghana-food-7/500/200" alt="Kitchen action" loading="lazy" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://picsum.photos/seed/ghana-food-8/400/200" alt="Fresh ingredients" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+       TESTIMONIALS SECTION
+   -->
+  <section id="testimonials" aria-label="Customer reviews">
+    <!-- Adinkra watermark -->
+    <svg class="adinkra-bg" style="width:300px;top:-50px;right:-40px;opacity:0.04;" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" stroke="#1A3A2A" stroke-width="3" fill="none"/>
+      <circle cx="100" cy="100" r="50" stroke="#1A3A2A" stroke-width="2" fill="none"/>
+      <circle cx="100" cy="100" r="14" stroke="#1A3A2A" stroke-width="2.5" fill="none"/>
+      <line x1="10" y1="100" x2="190" y2="100" stroke="#1A3A2A" stroke-width="1.5"/>
+      <line x1="100" y1="10" x2="100" y2="190" stroke="#1A3A2A" stroke-width="1.5"/>
+    </svg>
+
+    <div class="container">
+      <div class="testimonials-header">
+        <span class="section-label reveal">What People Say</span>
+        <h2 class="reveal reveal-delay-1">Loved by <em>Accra</em></h2>
+      </div>
+
+      <div class="testimonials-slider reveal reveal-delay-2" aria-live="polite">
+        <div class="testimonials-track" id="testimonialsTrack">
+
+          <article class="testimonial-card">
+            <div class="testimonial-quote-mark" aria-hidden="true">"</div>
+            <p class="testimonial-text">
+              I've eaten waakye all over Accra — from Agbogbloshie to Osu —
+              and nothing comes close to Vida's. That shito alone is worth the
+              trip from East Legon.
+            </p>
+            <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">
+                <img src="https://picsum.photos/seed/person-kofi/100/100" alt="Kofi Mensah" loading="lazy" />
+              </div>
+              <div>
+                <div class="testimonial-name">Kofi Mensah</div>
+                <div class="testimonial-location">East Legon, Accra</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-quote-mark" aria-hidden="true">"</div>
+            <p class="testimonial-text">
+              The fufu is silky smooth and the light soup has depth I cannot
+              describe. Tastes exactly like what my grandmother used to make.
+              This place is a gem.
+            </p>
+            <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">
+                <img src="https://picsum.photos/seed/person-ama/100/100" alt="Ama Asante" loading="lazy" />
+              </div>
+              <div>
+                <div class="testimonial-name">Ama Asante</div>
+                <div class="testimonial-location">Kumasi, Ashanti</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-quote-mark" aria-hidden="true">"</div>
+            <p class="testimonial-text">
+              First time visiting Accra from London — a friend took me here on
+              day one. Three years later, it's the first place I go the moment
+              I land. The jollof is otherworldly.
+            </p>
+            <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">
+                <img src="https://picsum.photos/seed/person-kwame/100/100" alt="Kwame Boateng" loading="lazy" />
+              </div>
+              <div>
+                <div class="testimonial-name">Kwame Boateng</div>
+                <div class="testimonial-location">London / Accra</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="testimonial-controls reveal">
+        <button class="testimonial-btn" id="prevBtn" aria-label="Previous review">&#8592;</button>
+        <button class="testimonial-dot active" data-index="0" aria-label="Review 1"></button>
+        <button class="testimonial-dot" data-index="1" aria-label="Review 2"></button>
+        <button class="testimonial-dot" data-index="2" aria-label="Review 3"></button>
+        <button class="testimonial-btn" id="nextBtn" aria-label="Next review">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+       FIND US SECTION
+   -->
+  <section id="findus" aria-label="Location and contact">
+    <div class="container">
+      <div class="findus-grid">
+        <!-- Info -->
+        <div class="findus-info">
+          <span class="section-label reveal">Come Visit Us</span>
+          <h2 class="reveal reveal-delay-1">We're waiting<br>to feed <em>you</em></h2>
+
+          <div class="info-card reveal reveal-delay-2">
+            <div class="info-icon" aria-hidden="true">📍</div>
+            <div>
+              <div class="info-content-label">Location</div>
+              <div class="info-content-value">
+                <strong>Vida Waakye Express</strong><br>
+                Near La Beach Road, La–Accra<br>
+                Greater Accra Region, Ghana
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card reveal reveal-delay-2">
+            <div class="info-icon" aria-hidden="true">📞</div>
+            <div>
+              <div class="info-content-label">Phone</div>
+              <div class="info-content-value">
+                <a href="tel:0535901446" style="color:inherit;">
+                  <strong>0535 901 446</strong>
+                </a><br>
+                <span style="font-size:13px;color:var(--text-muted);">Call or WhatsApp for orders</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card reveal reveal-delay-3">
+            <div class="info-icon" aria-hidden="true">🕐</div>
+            <div>
+              <div class="info-content-label">Opening Hours</div>
+              <div class="info-content-value">
+                <strong>Monday – Saturday</strong><br>
+                6:30 AM – 6:00 PM<br>
+                <span style="font-size:13px;color:var(--text-muted);">Sunday: Closed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card reveal reveal-delay-3">
+            <div class="info-icon" aria-hidden="true">🛵</div>
+            <div>
+              <div class="info-content-label">Delivery</div>
+              <div class="info-content-value">
+                Available via <strong>Bolt Food</strong> &amp; <strong>Glovo</strong><br>
+                <span style="font-size:13px;color:var(--text-muted);">Or call us directly for bulk orders</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bolt Food CTA card -->
+          <div class="bolt-findus-card reveal reveal-delay-4">
+            <div>
+              <div class="bolt-findus-label">⚡ Order Online</div>
+              <div class="bolt-findus-text">Skip the queue — order directly on Bolt Food</div>
+            </div>
+            <a href="https://food.bolt.eu/en/137-accra/p/189616-vida-waakye-express/" target="_blank" rel="noopener noreferrer" class="btn-bolt" style="font-size:13px;padding:13px 24px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Open Bolt Food
+            </a>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="findus-map reveal reveal-delay-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.7836553208696!2d-0.17406968519744455!3d5.556699596001012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9084b2d7cf43%3A0xd3a6c8fddfbce4c7!2sLa%2C%20Accra%2C%20Ghana!5e0!3m2!1sen!2sgh!4v1690000000000!5m2!1sen!2sgh"
+            title="Vida Waakye Express location on Google Maps"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+       FOOTER
+   -->
+  <footer id="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div>
+          <div class="footer-brand-logo">Vida Waakye</div>
+          <div class="footer-brand-sub">Express · Accra, Ghana</div>
+          <p class="footer-brand-desc">
+            Born from a grandmother's recipe and built on decades of love,
+            Vida Waakye Express brings the best of Ghanaian home cooking
+            to every table — every single morning.
+          </p>
+          <div class="footer-socials" aria-label="Social media links">
+            <a href="#" class="footer-social" aria-label="Facebook">
+              <!-- Facebook SVG -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="Instagram">
+              <!-- Instagram SVG -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="Twitter / X">
+              <!-- X SVG -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="WhatsApp">
+              <!-- WhatsApp SVG -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
             <li><a href="#about">Our Story</a></li>
             <li><a href="#menu">Menu</a></li>
             <li><a href="#gallery">Gallery</a></li>
             <li><a href="#testimonials">Reviews</a></li>
-            <li><a href="#findus" class="nav-cta">Find Us</a></li>
+            <li><a href="#findus">Find Us</a></li>
           </ul>
-
-          <!-- Mobile hamburger -->
-          <button
-            class="nav-hamburger"
-            id="hamburger"
-            aria-label="Toggle menu"
-            aria-expanded="false"
-          >
-            <span></span><span></span><span></span>
-          </button>
         </div>
-      </div>
-    </nav>
 
-    <!-- Mobile nav overlay -->
-    <div
-      class="nav-mobile"
-      id="mobileNav"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Mobile navigation"
-    >
-      <a href="#about" class="mobile-link">Our Story</a>
-      <a href="#menu" class="mobile-link">Menu</a>
-      <a href="#gallery" class="mobile-link">Gallery</a>
-      <a href="#testimonials" class="mobile-link">Reviews</a>
-      <a href="#findus" class="mobile-link">Find Us</a>
-    </div>
+        <!-- Hours -->
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li><a href="#">Mon: 6:30am – 6pm</a></li>
+            <li><a href="#">Tue: 6:30am – 6pm</a></li>
+            <li><a href="#">Wed: 6:30am – 6pm</a></li>
+            <li><a href="#">Thu: 6:30am – 6pm</a></li>
+            <li><a href="#">Fri: 6:30am – 6pm</a></li>
+            <li><a href="#">Sat: 6:30am – 6pm</a></li>
+            <li><a href="#" style="color:rgba(245,239,224,0.25)">Sun: Closed</a></li>
+          </ul>
+        </div>
 
-    <!-- 
-       HERO SECTION
-   -->
-    <section id="hero" aria-label="Hero">
-      <div class="hero-image">
-        <img
-          src="https://picsum.photos/seed/waakye-hero/1600/900"
-          alt="Delicious Ghanaian waakye dish"
-          loading="eager"
-        />
-      </div>
-
-      <!-- Vertical label — signature element -->
-      <div class="hero-side-label" aria-hidden="true">
-        Est. in Accra · Vida Waakye Express
-      </div>
-
-      <!-- Adinkra watermark -->
-      <svg
-        class="adinkra-bg"
-        style="width: 460px; top: 10%; left: 55%"
-        viewBox="0 0 200 200"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <circle
-          cx="100"
-          cy="100"
-          r="90"
-          stroke="white"
-          stroke-width="3"
-          fill="none"
-        />
-        <circle
-          cx="100"
-          cy="100"
-          r="65"
-          stroke="white"
-          stroke-width="2"
-          fill="none"
-        />
-        <line
-          x1="10"
-          y1="100"
-          x2="190"
-          y2="100"
-          stroke="white"
-          stroke-width="2"
-        />
-        <line
-          x1="100"
-          y1="10"
-          x2="100"
-          y2="190"
-          stroke="white"
-          stroke-width="2"
-        />
-        <line
-          x1="36"
-          y1="36"
-          x2="164"
-          y2="164"
-          stroke="white"
-          stroke-width="1.5"
-        />
-        <line
-          x1="164"
-          y1="36"
-          x2="36"
-          y2="164"
-          stroke="white"
-          stroke-width="1.5"
-        />
-        <circle
-          cx="100"
-          cy="100"
-          r="14"
-          stroke="white"
-          stroke-width="2.5"
-          fill="none"
-        />
-        <circle cx="100" cy="35" r="7" fill="white" />
-        <circle cx="100" cy="165" r="7" fill="white" />
-        <circle cx="35" cy="100" r="7" fill="white" />
-        <circle cx="165" cy="100" r="7" fill="white" />
-      </svg>
-
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-eyebrow">
-            <span class="hero-eyebrow-dot"></span>
-            Authentic Ghanaian Cuisine
-          </div>
-          <h1 class="hero-headline">
-            Where Every<br />Bowl <em>Tells</em><br />A Story
-          </h1>
-          <p class="hero-sub">
-            From the rich depths of our waakye pot to the smoky char of grilled
-            tilapia — real Ghanaian flavours, made with love and served fresh
-            every morning.
-          </p>
-          <div class="hero-actions">
-            <a href="#menu" class="btn-primary">View Our Menu</a>
-            <a href="tel:0535901446" class="btn-outline">📞 Call Us Now</a>
-            <a href="#" class="btn-primary">Bolt Food</a>
-          </div>
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:0535901446">0535 901 446</a></li>
+            <li><a href="#">La–Accra, Ghana</a></li>
+            <li><a href="#">WhatsApp Orders</a></li>
+            <li><a href="https://food.bolt.eu/en/137-accra/p/189616-vida-waakye-express/" target="_blank" rel="noopener noreferrer">Bolt Food</a></li>
+            <li><a href="#">Glovo Delivery</a></li>
+          </ul>
         </div>
       </div>
 
-      <div class="hero-scroll" aria-hidden="true">
-        <span class="hero-scroll-line"></span>
-        <span>Scroll</span>
-      </div>
-    </section>
-
-    <!-- 
-       TICKER STRIP
-   -->
-    <div class="ticker-strip" aria-hidden="true">
-      <div class="ticker-track">
-        <!-- Duplicated for seamless loop -->
-        <span class="ticker-item">🍛 Waakye <span class="dot">·</span></span>
-        <span class="ticker-item">Jollof Rice <span class="dot">·</span></span>
-        <span class="ticker-item"
-          >🐟 Grilled Tilapia <span class="dot">·</span></span
-        >
-        <span class="ticker-item">Fufu & Soup <span class="dot">·</span></span>
-        <span class="ticker-item"
-          >Kontomire Stew <span class="dot">·</span></span
-        >
-        <span class="ticker-item">🥘 Fried Yam <span class="dot">·</span></span>
-        <span class="ticker-item"
-          >Banku & Tilapia <span class="dot">·</span></span
-        >
-        <span class="ticker-item"
-          >Palm Nut Soup <span class="dot">·</span></span
-        >
-        <!-- Duplicate -->
-        <span class="ticker-item">🍛 Waakye <span class="dot">·</span></span>
-        <span class="ticker-item">Jollof Rice <span class="dot">·</span></span>
-        <span class="ticker-item"
-          >🐟 Grilled Tilapia <span class="dot">·</span></span
-        >
-        <span class="ticker-item">Fufu & Soup <span class="dot">·</span></span>
-        <span class="ticker-item"
-          >Kontomire Stew <span class="dot">·</span></span
-        >
-        <span class="ticker-item">🥘 Fried Yam <span class="dot">·</span></span>
-        <span class="ticker-item"
-          >Banku & Tilapia <span class="dot">·</span></span
-        >
-        <span class="ticker-item"
-          >Palm Nut Soup <span class="dot">·</span></span
-        >
+      <!-- Bottom bar -->
+      <div class="footer-bottom">
+        <p>© 2026 Vida Waakye Express. All rights reserved.</p>
+        <p>Made with ❤️ in Accra, Ghana</p>
       </div>
     </div>
-
-    <!-- 
-       ABOUT SECTION
-   -->
-    <section id="about" aria-label="About us">
-      <div class="container">
-        <div class="about-grid">
-          <!-- Images -->
-          <div class="about-image-wrap reveal">
-            <div class="about-image-main">
-              <img
-                src="https://picsum.photos/seed/vida-chef/700/900"
-                alt="Our kitchen and team"
-                loading="lazy"
-              />
-            </div>
-            <div class="about-image-accent">
-              <img
-                src="https://picsum.photos/seed/waakye-bowl/400/400"
-                alt="Fresh waakye served"
-                loading="lazy"
-              />
-            </div>
-            <div class="about-badge" aria-label="Over 10 years serving Accra">
-              <span class="about-badge-num">10+</span>
-              <span class="about-badge-label">Yrs Serving</span>
-            </div>
-          </div>
-
-          <!-- Text -->
-          <div class="about-text">
-            <span class="section-label reveal">Our Story</span>
-            <h2 class="reveal reveal-delay-1">
-              Born from a<br /><em>mother's recipe,</em><br />made for everyone
-            </h2>
-            <p class="reveal reveal-delay-2">
-              Vida started cooking waakye at the roadside in La, Accra, long
-              before the sun rose and the city woke up. A battered aluminium
-              pot, a charcoal fire, and a recipe passed down from her
-              grandmother in the Volta Region.
-            </p>
-            <p class="reveal reveal-delay-2">
-              Today, Vida Waakye Express is a household name across Accra —
-              still fuelled by that same grandmother's recipe, the same
-              commitment to generous portions, and the belief that the best food
-              brings people together without pretension.
-            </p>
-            <p class="reveal reveal-delay-3">
-              We open before dawn because the best waakye starts early. Come for
-              breakfast, stay for the people, the warmth, and the second
-              helping.
-            </p>
-            <div class="about-stats reveal reveal-delay-3">
-              <div class="stat-item">
-                <div class="stat-num">600+</div>
-                <div class="stat-label">Bowls Daily</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-num">12+</div>
-                <div class="stat-label">Dishes on Menu</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-num">100%</div>
-                <div class="stat-label">Local Produce</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 
-       MENU SECTION
-   -->
-    <section id="menu" aria-label="Our menu">
-      <!-- Adinkra watermark -->
-      <svg
-        class="adinkra-bg"
-        style="width: 360px; bottom: -60px; right: -80px; opacity: 0.04"
-        viewBox="0 0 200 200"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <circle
-          cx="100"
-          cy="100"
-          r="90"
-          stroke="#1A3A2A"
-          stroke-width="3"
-          fill="none"
-        />
-        <circle
-          cx="100"
-          cy="100"
-          r="65"
-          stroke="#1A3A2A"
-          stroke-width="2"
-          fill="none"
-        />
-        <line
-          x1="10"
-          y1="100"
-          x2="190"
-          y2="100"
-          stroke="#1A3A2A"
-          stroke-width="2"
-        />
-        <line
-          x1="100"
-          y1="10"
-          x2="100"
-          y2="190"
-          stroke="#1A3A2A"
-          stroke-width="2"
-        />
-        <circle
-          cx="100"
-          cy="100"
-          r="14"
-          stroke="#1A3A2A"
-          stroke-width="2.5"
-          fill="none"
-        />
-      </svg>
-
-      <div class="container">
-        <div class="menu-header">
-          <span class="section-label reveal">What We Cook</span>
-          <h2 class="reveal reveal-delay-1">
-            Real food, real <em>flavour</em>
-          </h2>
-          <p class="reveal reveal-delay-2">
-            Every dish is prepared fresh daily, seasoned with tradition and
-            served with a smile.
-          </p>
-        </div>
-
-        <!-- Category Tabs -->
-        <div
-          class="menu-tabs reveal reveal-delay-2"
-          role="tablist"
-          aria-label="Menu categories"
-        >
-          <button
-            class="menu-tab active"
-            data-tab="mains"
-            role="tab"
-            aria-selected="true"
-          >
-            🍛 Mains
-          </button>
-          <button
-            class="menu-tab"
-            data-tab="sides"
-            role="tab"
-            aria-selected="false"
-          >
-            🥗 Sides
-          </button>
-          <button
-            class="menu-tab"
-            data-tab="drinks"
-            role="tab"
-            aria-selected="false"
-          >
-            🥤 Drinks
-          </button>
-        </div>
-
-        <!-- MAINS -->
-        <div class="menu-category active" id="tab-mains" role="tabpanel">
-          <div class="menu-grid">
-            <div class="menu-card reveal">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Waakye Special</div>
-                <div class="menu-card-price">GH₵ 35</div>
-              </div>
-              <p class="menu-card-desc">
-                Our signature — rice and beans slow-cooked with dried sorghum
-                leaves, topped with fried fish, spaghetti, gari, shito, and your
-                choice of protein.
-              </p>
-              <span class="menu-card-tag">⭐ Signature</span>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-1">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Fufu & Light Soup</div>
-                <div class="menu-card-price">GH₵ 45</div>
-              </div>
-              <p class="menu-card-desc">
-                Hand-pounded cassava and plantain fufu, served in a fragrant
-                light tomato-based soup with your choice of chicken, goat meat,
-                or tripe.
-              </p>
-              <span class="menu-card-tag">🔥 Popular</span>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-2">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Jollof Rice & Chicken</div>
-                <div class="menu-card-price">GH₵ 40</div>
-              </div>
-              <p class="menu-card-desc">
-                Party-style Ghanaian jollof — deep smoky tomato base, fragrant
-                spices, served with crispy fried or grilled chicken and fried
-                plantain.
-              </p>
-              <span class="menu-card-tag">🎉 Party Fave</span>
-            </div>
-
-            <div class="menu-card reveal">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Grilled Tilapia</div>
-                <div class="menu-card-price">GH₵ 55</div>
-              </div>
-              <p class="menu-card-desc">
-                Whole tilapia marinated in shito and spices, charcoal-grilled to
-                perfection. Served with banku or kenkey and a fresh pepper
-                sauce.
-              </p>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-1">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Banku & Okra Stew</div>
-                <div class="menu-card-price">GH₵ 38</div>
-              </div>
-              <p class="menu-card-desc">
-                Fermented corn and cassava dumpling served alongside a luscious
-                okra stew enriched with smoked herrings, garden eggs, and tender
-                beef.
-              </p>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-2">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Palm Nut Soup</div>
-                <div class="menu-card-price">GH₵ 50</div>
-              </div>
-              <p class="menu-card-desc">
-                A bold, naturally sweet palm nut extract simmered with smoked
-                fish, crayfish, and assorted meat. Best with fufu or rice balls.
-              </p>
-              <span class="menu-card-tag">🌴 Local Favourite</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- SIDES -->
-        <div class="menu-category" id="tab-sides" role="tabpanel">
-          <div class="menu-grid">
-            <div class="menu-card reveal">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Fried Plantain</div>
-                <div class="menu-card-price">GH₵ 15</div>
-              </div>
-              <p class="menu-card-desc">
-                Ripe plantains sliced and golden-fried to caramelised
-                perfection. The perfect companion to any dish on our menu.
-              </p>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-1">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Fried Yam</div>
-                <div class="menu-card-price">GH₵ 18</div>
-              </div>
-              <p class="menu-card-desc">
-                Chunky yam pieces deep-fried to a crispy exterior with a fluffy
-                centre. Served with your choice of shito or pepper sauce.
-              </p>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-2">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Kontomire (Palaver Sauce)</div>
-                <div class="menu-card-price">GH₵ 22</div>
-              </div>
-              <p class="menu-card-desc">
-                Tender cocoyam leaves stewed in rich palm oil with smoked fish,
-                agushi, onions, and tomatoes. A true Ghanaian classic.
-              </p>
-            </div>
-
-            <div class="menu-card reveal">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Shito (Black Pepper Sauce)</div>
-                <div class="menu-card-price">GH₵ 8</div>
-              </div>
-              <p class="menu-card-desc">
-                Our house-made shito — a deeply spiced black chilli sauce with
-                smoked herrings and crayfish. The condiment you'll want to take
-                home.
-              </p>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-1">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Garden Egg Stew</div>
-                <div class="menu-card-price">GH₵ 20</div>
-              </div>
-              <p class="menu-card-desc">
-                Small African eggplants cooked down with peppers, onions, and a
-                touch of palm oil. Light, wholesome, and full of earthy flavour.
-              </p>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-2">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Kelewele</div>
-                <div class="menu-card-price">GH₵ 16</div>
-              </div>
-              <p class="menu-card-desc">
-                Spiced plantain cubes seasoned with ginger, cloves, and chilli —
-                fried until crispy. Accra's favourite street snack, elevated.
-              </p>
-              <span class="menu-card-tag">🌶️ Spicy</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- DRINKS -->
-        <div class="menu-category" id="tab-drinks" role="tabpanel">
-          <div class="menu-grid">
-            <div class="menu-card reveal">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Sobolo (Hibiscus)</div>
-                <div class="menu-card-price">GH₵ 10</div>
-              </div>
-              <p class="menu-card-desc">
-                Our refreshing deep-red hibiscus drink steeped with ginger,
-                cloves, and cinnamon. Naturally sweet, iced, and poured
-                generously.
-              </p>
-              <span class="menu-card-tag">🌺 House Brew</span>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-1">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Fresh Coconut Water</div>
-                <div class="menu-card-price">GH₵ 12</div>
-              </div>
-              <p class="menu-card-desc">
-                Straight from the shell — cool, hydrating coconut water sourced
-                from local farms. Nature's perfect drink to pair with our mains.
-              </p>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-2">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Pineapple Juice</div>
-                <div class="menu-card-price">GH₵ 12</div>
-              </div>
-              <p class="menu-card-desc">
-                Freshly pressed sweet pineapple from Nsawam, blended and served
-                chilled. No additives — just the fruit, just the taste.
-              </p>
-            </div>
-
-            <div class="menu-card reveal">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Ginger Beer</div>
-                <div class="menu-card-price">GH₵ 14</div>
-              </div>
-              <p class="menu-card-desc">
-                Fiery, naturally fermented ginger beer made in small batches.
-                The kick pairs beautifully with our smoky grilled dishes.
-              </p>
-              <span class="menu-card-tag">🌿 House-Made</span>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-1">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Malt Drink (Malta)</div>
-                <div class="menu-card-price">GH₵ 8</div>
-              </div>
-              <p class="menu-card-desc">
-                The classic Ghanaian table companion. A cold malt drink served
-                alongside any meal — wholesome, familiar, and always welcome.
-              </p>
-            </div>
-
-            <div class="menu-card reveal reveal-delay-2">
-              <div class="menu-card-header">
-                <div class="menu-card-name">Water (Sachet/Bottle)</div>
-                <div class="menu-card-price">GH₵ 3</div>
-              </div>
-              <p class="menu-card-desc">
-                Still mineral water in sachet or bottle. Always chilled and
-                always available. Because every good meal starts with clean
-                water.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 
-       GALLERY SECTION
-   -->
-    <section id="gallery" aria-label="Food gallery">
-      <div class="container">
-        <div class="gallery-header">
-          <span
-            class="section-label reveal"
-            style="--gold: rgba(232, 184, 75, 0.7)"
-            >In the Kitchen</span
-          >
-          <h2 class="reveal reveal-delay-1">Feast your <em>eyes</em> first</h2>
-          <p class="reveal reveal-delay-2">
-            Every dish plated with pride, every ingredient chosen with care.
-          </p>
-        </div>
-
-        <div class="gallery-mosaic reveal reveal-delay-2">
-          <div class="gallery-item">
-            <img
-              src="https://picsum.photos/seed/ghana-food-1/800/600"
-              alt="Waakye plated"
-              loading="lazy"
-            />
-          </div>
-          <div class="gallery-item">
-            <img
-              src="https://picsum.photos/seed/ghana-food-2/500/300"
-              alt="Jollof rice"
-              loading="lazy"
-            />
-          </div>
-          <div class="gallery-item">
-            <img
-              src="https://picsum.photos/seed/ghana-food-3/500/300"
-              alt="Grilled tilapia"
-              loading="lazy"
-            />
-          </div>
-          <div class="gallery-item">
-            <img
-              src="https://picsum.photos/seed/ghana-food-4/600/300"
-              alt="Fufu and soup"
-              loading="lazy"
-            />
-          </div>
-          <div class="gallery-item">
-            <img
-              src="https://picsum.photos/seed/ghana-food-5/400/300"
-              alt="Kelewele"
-              loading="lazy"
-            />
-          </div>
-          <div class="gallery-item">
-            <img
-              src="https://picsum.photos/seed/ghana-food-6/500/200"
-              alt="Sobolo drink"
-              loading="lazy"
-            />
-          </div>
-          <div class="gallery-item">
-            <img
-              src="https://picsum.photos/seed/ghana-food-7/500/200"
-              alt="Kitchen action"
-              loading="lazy"
-            />
-          </div>
-          <div class="gallery-item">
-            <img
-              src="https://picsum.photos/seed/ghana-food-8/400/200"
-              alt="Fresh ingredients"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 
-       TESTIMONIALS SECTION
-   -->
-    <section id="testimonials" aria-label="Customer reviews">
-      <!-- Adinkra watermark -->
-      <svg
-        class="adinkra-bg"
-        style="width: 300px; top: -50px; right: -40px; opacity: 0.04"
-        viewBox="0 0 200 200"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <circle
-          cx="100"
-          cy="100"
-          r="90"
-          stroke="#1A3A2A"
-          stroke-width="3"
-          fill="none"
-        />
-        <circle
-          cx="100"
-          cy="100"
-          r="50"
-          stroke="#1A3A2A"
-          stroke-width="2"
-          fill="none"
-        />
-        <circle
-          cx="100"
-          cy="100"
-          r="14"
-          stroke="#1A3A2A"
-          stroke-width="2.5"
-          fill="none"
-        />
-        <line
-          x1="10"
-          y1="100"
-          x2="190"
-          y2="100"
-          stroke="#1A3A2A"
-          stroke-width="1.5"
-        />
-        <line
-          x1="100"
-          y1="10"
-          x2="100"
-          y2="190"
-          stroke="#1A3A2A"
-          stroke-width="1.5"
-        />
-      </svg>
-
-      <div class="container">
-        <div class="testimonials-header">
-          <span class="section-label reveal">What People Say</span>
-          <h2 class="reveal reveal-delay-1">Loved by <em>Accra</em></h2>
-        </div>
-
-        <div
-          class="testimonials-slider reveal reveal-delay-2"
-          aria-live="polite"
-        >
-          <div class="testimonials-track" id="testimonialsTrack">
-            <article class="testimonial-card">
-              <div class="testimonial-quote-mark" aria-hidden="true">"</div>
-              <p class="testimonial-text">
-                I've eaten waakye all over Accra — from Agbogbloshie to Osu —
-                and nothing comes close to Vida's. That shito alone is worth the
-                trip from East Legon.
-              </p>
-              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
-              <div class="testimonial-author">
-                <div class="testimonial-avatar">
-                  <img
-                    src="https://picsum.photos/seed/person-kofi/100/100"
-                    alt="Kofi Mensah"
-                    loading="lazy"
-                  />
-                </div>
-                <div>
-                  <div class="testimonial-name">Kofi Mensah</div>
-                  <div class="testimonial-location">East Legon, Accra</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="testimonial-card">
-              <div class="testimonial-quote-mark" aria-hidden="true">"</div>
-              <p class="testimonial-text">
-                The fufu is silky smooth and the light soup has depth I cannot
-                describe. Tastes exactly like what my grandmother used to make.
-                This place is a gem.
-              </p>
-              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
-              <div class="testimonial-author">
-                <div class="testimonial-avatar">
-                  <img
-                    src="https://picsum.photos/seed/person-ama/100/100"
-                    alt="Ama Asante"
-                    loading="lazy"
-                  />
-                </div>
-                <div>
-                  <div class="testimonial-name">Ama Asante</div>
-                  <div class="testimonial-location">Kumasi, Ashanti</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="testimonial-card">
-              <div class="testimonial-quote-mark" aria-hidden="true">"</div>
-              <p class="testimonial-text">
-                First time visiting Accra from London — a friend took me here on
-                day one. Three years later, it's the first place I go the moment
-                I land. The jollof is otherworldly.
-              </p>
-              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
-              <div class="testimonial-author">
-                <div class="testimonial-avatar">
-                  <img
-                    src="https://picsum.photos/seed/person-kwame/100/100"
-                    alt="Kwame Boateng"
-                    loading="lazy"
-                  />
-                </div>
-                <div>
-                  <div class="testimonial-name">Kwame Boateng</div>
-                  <div class="testimonial-location">London / Accra</div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Controls -->
-        <div class="testimonial-controls reveal">
-          <button
-            class="testimonial-btn"
-            id="prevBtn"
-            aria-label="Previous review"
-          >
-            &#8592;
-          </button>
-          <button
-            class="testimonial-dot active"
-            data-index="0"
-            aria-label="Review 1"
-          ></button>
-          <button
-            class="testimonial-dot"
-            data-index="1"
-            aria-label="Review 2"
-          ></button>
-          <button
-            class="testimonial-dot"
-            data-index="2"
-            aria-label="Review 3"
-          ></button>
-          <button class="testimonial-btn" id="nextBtn" aria-label="Next review">
-            &#8594;
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 
-       FIND US SECTION
-   -->
-    <section id="findus" aria-label="Location and contact">
-      <div class="container">
-        <div class="findus-grid">
-          <!-- Info -->
-          <div class="findus-info">
-            <span class="section-label reveal">Come Visit Us</span>
-            <h2 class="reveal reveal-delay-1">
-              We're waiting<br />to feed <em>you</em>
-            </h2>
-
-            <div class="info-card reveal reveal-delay-2">
-              <div class="info-icon" aria-hidden="true">📍</div>
-              <div>
-                <div class="info-content-label">Location</div>
-                <div class="info-content-value">
-                  <strong>Vida Waakye Express</strong><br />
-                  Near La Beach Road, La–Accra<br />
-                  Greater Accra Region, Ghana
-                </div>
-              </div>
-            </div>
-
-            <div class="info-card reveal reveal-delay-2">
-              <div class="info-icon" aria-hidden="true">📞</div>
-              <div>
-                <div class="info-content-label">Phone</div>
-                <div class="info-content-value">
-                  <a href="tel:0535901446" style="color: inherit">
-                    <strong>0535 901 446</strong> </a
-                  ><br />
-                  <span style="font-size: 13px; color: var(--text-muted)"
-                    >Call or WhatsApp for orders</span
-                  >
-                </div>
-              </div>
-            </div>
-
-            <div class="info-card reveal reveal-delay-3">
-              <div class="info-icon" aria-hidden="true">🕐</div>
-              <div>
-                <div class="info-content-label">Opening Hours</div>
-                <div class="info-content-value">
-                  <strong>Monday – Saturday</strong><br />
-                  6:30 AM – 6:00 PM<br />
-                  <span style="font-size: 13px; color: var(--text-muted)"
-                    >Sunday: Closed</span
-                  >
-                </div>
-              </div>
-            </div>
-
-            <div class="info-card reveal reveal-delay-3">
-              <div class="info-icon" aria-hidden="true">🛵</div>
-              <div>
-                <div class="info-content-label">Delivery</div>
-                <div class="info-content-value">
-                  Available via <strong>Bolt Food</strong> &
-                  <strong>Glovo</strong><br />
-                  <span style="font-size: 13px; color: var(--text-muted)"
-                    >Or call us directly for bulk orders</span
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Map -->
-          <div class="findus-map reveal reveal-delay-2">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.7836553208696!2d-0.17406968519744455!3d5.556699596001012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9084b2d7cf43%3A0xd3a6c8fddfbce4c7!2sLa%2C%20Accra%2C%20Ghana!5e0!3m2!1sen!2sgh!4v1690000000000!5m2!1sen!2sgh"
-              title="Vida Waakye Express location on Google Maps"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 
-       FOOTER
-   -->
-    <footer id="footer" aria-label="Site footer">
-      <div class="container">
-        <div class="footer-grid">
-          <!-- Brand -->
-          <div>
-            <div class="footer-brand-logo">Vida Waakye</div>
-            <div class="footer-brand-sub">Express · Accra, Ghana</div>
-            <p class="footer-brand-desc">
-              Born from a grandmother's recipe and built on decades of love,
-              Vida Waakye Express brings the best of Ghanaian home cooking to
-              every table — every single morning.
-            </p>
-            <div class="footer-socials" aria-label="Social media links">
-              <a href="#" class="footer-social" aria-label="Facebook">
-                <!-- Facebook SVG -->
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
-                  />
-                </svg>
-              </a>
-              <a href="#" class="footer-social" aria-label="Instagram">
-                <!-- Instagram SVG -->
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              </a>
-              <a href="#" class="footer-social" aria-label="Twitter / X">
-                <!-- X SVG -->
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-                  />
-                </svg>
-              </a>
-              <a href="#" class="footer-social" aria-label="WhatsApp">
-                <!-- WhatsApp SVG -->
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Quick Links -->
-          <div class="footer-col">
-            <h4>Explore</h4>
-            <ul>
-              <li><a href="#about">Our Story</a></li>
-              <li><a href="#menu">Menu</a></li>
-              <li><a href="#gallery">Gallery</a></li>
-              <li><a href="#testimonials">Reviews</a></li>
-              <li><a href="#findus">Find Us</a></li>
-            </ul>
-          </div>
-
-          <!-- Hours -->
-          <div class="footer-col">
-            <h4>Hours</h4>
-            <ul>
-              <li><a href="#">Mon: 6:30am – 6pm</a></li>
-              <li><a href="#">Tue: 6:30am – 6pm</a></li>
-              <li><a href="#">Wed: 6:30am – 6pm</a></li>
-              <li><a href="#">Thu: 6:30am – 6pm</a></li>
-              <li><a href="#">Fri: 6:30am – 6pm</a></li>
-              <li><a href="#">Sat: 6:30am – 6pm</a></li>
-              <li>
-                <a href="#" style="color: rgba(245, 239, 224, 0.25)"
-                  >Sun: Closed</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <!-- Contact -->
-          <div class="footer-col">
-            <h4>Contact</h4>
-            <ul>
-              <li><a href="tel:0535901446">0535 901 446</a></li>
-              <li><a href="#">La–Accra, Ghana</a></li>
-              <li><a href="#">WhatsApp Orders</a></li>
-              <li><a href="#">Bolt Food</a></li>
-              <li><a href="#">Glovo Delivery</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Bottom bar -->
-        <div class="footer-bottom">
-          <p>© 2026 Vida Waakye Express. All rights reserved.</p>
-          <p>Made with ❤️ in Accra, Ghana</p>
-        </div>
-      </div>
-    </footer>
+  </footer>
 <script src="claude.js"></script>
-  </body>
+   
+</body>
 </html>
