@@ -1,14 +1,14 @@
- // =============================================
+  
     // NAVBAR — scroll behaviour
-    // =============================================
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 60);
-    }, { passive: true });
+    }, 
+    { 
+      passive: true
+     });
 
-    // =============================================
-    // MOBILE NAVIGATION
-    // =============================================
+    // MOBILE NAVIGATION 
     const hamburger = document.getElementById('hamburger');
     const mobileNav = document.getElementById('mobileNav');
 
@@ -29,9 +29,7 @@
       });
     });
 
-    // =============================================
-    // SCROLL REVEAL — Intersection Observer
-    // =============================================
+    // SCROLL REVEAL — Intersection Observer 
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -43,9 +41,7 @@
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // =============================================
     // MENU TABS
-    // =============================================
     const tabs = document.querySelectorAll('.menu-tab');
     const categories = document.querySelectorAll('.menu-category');
 
@@ -75,9 +71,9 @@
       });
     });
 
-    // =============================================
+    // 
     // TESTIMONIALS SLIDER
-    // =============================================
+    // 
     const track = document.getElementById('testimonialsTrack');
     const dots = document.querySelectorAll('.testimonial-dot');
     let currentSlide = 0;
@@ -161,9 +157,9 @@
     // Start auto-slide
     startAuto();
 
-    // =============================================
+    // 
     // SMOOTH ACTIVE LINK HIGHLIGHTING
-    // =============================================
+    // 
     const sections = document.querySelectorAll('section[id], footer[id]');
     const navAnchors = document.querySelectorAll('.nav-links a');
 
